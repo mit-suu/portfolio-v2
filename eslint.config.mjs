@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Static page and design drafts: plain browser scripts, not part of the app.
+    "public/**",
+    "concepts/**",
   ]),
 ]);
 

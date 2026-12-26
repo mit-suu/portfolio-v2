@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dorian Tran, AI Visual Production</title>
+<meta name="description" content="Dorian Tran is a video editor. More than 400 AI videos made, for short ads and YouTube.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dorian Tran, AI Visual Production">
+<meta property="og:description" content="Dorian Tran is a video editor. More than 400 AI videos made, for short ads and YouTube.">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://qhstudiomediaepd3s.blob.core.windows.net">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;900&display=swap">
+<link rel="stylesheet" href="/site/style.css">
+<link rel="stylesheet" href="/site/wall.css">
+<link rel="stylesheet" href="/site/workflow.css">
+<noscript><style>.ap { display: none; }</style></noscript>
+</head>
+<body>
+<svg class="ap" id="ap" aria-hidden="true"><path fill-rule="evenodd"/><path/></svg>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Dorian Tran"><img src="/site/logo.svg" alt=""></a>
+  <nav aria-label="Main"><a href="#work" data-ui="work"></a><a href="#about" data-ui="about"></a><a href="#contact" data-ui="contact"></a><a id="lang"></a></nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div class="tree" aria-hidden="true"></div>
+    <div class="hero-text" id="hero-text"></div>
+  </section>
+
+  <section class="wall" id="work" aria-labelledby="work-h"><div class="wall-pin">
+    <div class="wall-win"><div class="tiles"></div></div>
+    <div class="cats"></div>
+    <div class="wall-top"><h2 id="work-h"></h2><p><b><span class="num"></span> <span id="films"></span></b>. <span class="wall-read" aria-live="polite"></span></p></div>
+    <div class="wall-bar"><p class="wall-ask" id="ask"></p><div class="seg" role="group"><i class="seg-blob"></i></div></div>
+  </div></section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <h2 id="about-h"></h2>
+    <p id="say"></p>
+    <div class="flow" id="flow"></div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="ct-h">
+    <div class="tree" aria-hidden="true"></div>
+    <div class="contact-text">
+      <h2 id="ct-h"></h2>
+      <p id="ct-p"></p>
+      <div class="acts"><a class="btn solid" id="mail"></a><button type="button" class="btn" id="copy"></button></div>
+      <ul class="social" id="social"></ul>
+    </div>
+    <footer><span>© 2026 Dorian Tran, <span id="place"></span></span><a href="#top" id="up"></a></footer>
+  </section>
+</main>
+
+<div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="p-title" hidden></div>
+
+<script src="/site/lib/gsap.min.js"></script>
+<script src="/site/lib/ScrollTrigger.min.js"></script>
+<script src="/site/lib/SplitText.min.js"></script>
+<script src="/site/lib/CustomEase.min.js"></script>
+<script src="/site/content.js"></script>
+<script src="/site/films.js"></script>
+<script src="/site/kit.js"></script>
+<script src="/site/stage.js"></script>
+<script src="/site/player.js"></script>
+<script src="/site/wall.js"></script>
+<script src="/site/workflow.js"></script>
+<script src="/site/main.js"></script>
+</body>
+</html>
