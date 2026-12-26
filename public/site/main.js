@@ -54,8 +54,10 @@
   drift('.hero-text', { yPercent: 0 }, { yPercent: -16 }, '.hero', { start: 'top top' }); drift('.hero .tree', { yPercent: 0 }, { yPercent: 9 }, '.hero', { start: 'top top' });
   drift('.contact .tree', { yPercent: 10 }, { yPercent: 0 }, '.contact', { end: 'top 10%' });
   // The last sheet rises and widens; over the last stretch its corners straighten, so the page ends on a full green screen.
-  const sheet = (x, r) => ({ clipPath: `inset(0% ${x}% 0% ${x}% round ${r}px ${r}px 0px 0px)`, ease: 'none' });
-  gsap.set('.contact', { borderRadius: 0 }); gsap.timeline({ scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'clamp(top top)', scrub: .4 } }).fromTo('.contact', sheet(5, 48), { ...sheet(0, 48), duration: .8 }).to('.contact', { ...sheet(0, 0), duration: .2 });
+  // Plain numbers drive the shape: browsers shorten inset() once a value is 0, and tweening that text would make the corners jump.
+  const sheet = { x: 5, r: 48 }, contact = $('.contact'), shape = () => (contact.style.clipPath = `inset(0% ${sheet.x}% 0% ${sheet.x}% round ${sheet.r}px ${sheet.r}px 0px 0px)`);
+  contact.style.borderRadius = 0; shape();
+  gsap.timeline({ defaults: { ease: 'none' }, onUpdate: shape, scrollTrigger: { trigger: contact, start: 'top bottom', end: 'clamp(top top)', scrub: .4, onRefresh: shape } }).to(sheet, { x: 0, duration: .85 }, 0).to(sheet, { r: 0, duration: .35 }, .65);
   const once = (trigger) => ({ trigger, start: 'top 86%', once: true });
   document.fonts.ready.then(() => ['#about-h', '#ct-h'].forEach((s) => $$(s).forEach((e) => SplitText.create(e, { type: 'lines', mask: 'lines', linesClass: 'ln', autoSplit: true, onSplit: (x) => gsap.from(x.lines, { yPercent: 125, duration: 1.15, stagger: .09, ease: 'settle', scrollTrigger: once(e) }) }))));
   ['#say', '#ct-p', '.contact .acts', '#social'].forEach((s) => gsap.from(s, { y: 40, autoAlpha: 0, duration: 1.1, ease: 'settle', scrollTrigger: once(s) }));
