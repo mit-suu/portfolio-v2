@@ -24,7 +24,7 @@ h2 { font-size: clamp(2.2rem, 4.4vw, 4.6rem); }
 .tree { position: absolute; pointer-events: none; } .tree video { object-fit: contain; object-position: 100% 100%; }
 .hero .tree { right: 0; bottom: 0; width: min(86vw, 154svh); aspect-ratio: 16 / 9; }
 /* The next sheet slides over the pinned wall */
-.about { position: relative; z-index: 2; margin-top: -100vh; margin-top: -100lvh; background: var(--bg); border-radius: clamp(24px, 3vw, 48px) clamp(24px, 3vw, 48px) 0 0; display: grid; grid-template-columns: 1.1fr 1fr; gap: 0 clamp(40px, 7vw, 130px); align-items: end; padding: clamp(80px, 9vw, 150px) var(--edge) var(--room); }
+.about { position: relative; z-index: 2; scroll-margin-top: calc(-2px - clamp(24px, 3vw, 48px)); /* a link stops below the round corners, so the dark wall does not show through them */ margin-top: -100vh; margin-top: -100lvh; background: var(--bg); border-radius: clamp(24px, 3vw, 48px) clamp(24px, 3vw, 48px) 0 0; display: grid; grid-template-columns: 1.1fr 1fr; gap: 0 clamp(40px, 7vw, 130px); align-items: end; padding: clamp(80px, 9vw, 150px) var(--edge) var(--room); }
 #say { font-size: clamp(18px, 1.5vw, 23px); line-height: 1.5; color: var(--soft); text-wrap: pretty; max-width: 28em; padding-bottom: .4em; }
 .about::after { content: ''; position: absolute; z-index: -1; top: 100%; left: 0; right: 0; height: 50lvh; background: var(--bg); } /* hides the pinned wall beside the next sheet */
 

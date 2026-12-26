@@ -44,7 +44,7 @@
   };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); const id = a.hash.slice(1), s = document.getElementById(id);
-    jump(id === 'top' ? 0 : id === 'work' ? wall.home() : s.getBoundingClientRect().top + scrollY, () => { s.tabIndex = -1; s.style.outline = 'none'; s.focus({ preventScroll: true }); });
+    jump(id === 'top' ? 0 : id === 'work' ? wall.home() : s.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(s).scrollMarginTop), () => { s.tabIndex = -1; s.style.outline = 'none'; s.focus({ preventScroll: true }); });
   });
 
   if (calm) { svg.remove(); if (DT.style) scrollTo(0, wall.home()); return; }
